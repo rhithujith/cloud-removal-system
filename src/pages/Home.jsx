@@ -2,8 +2,14 @@ import Navbar from "../components/Navbar";
 import UploadBox from "../components/UploadBox";
 import ResultViewer from "../components/ResultViewer";
 import BeforeAfter from "../components/BeforeAfter";
+import MetricsPanel from "../components/MetricsPanel";
+import DemoButton from "../components/DemoButton";
 
 export default function Home() {
+    const loadDemo = () => {
+        console.log("Demo Loaded");
+    };
+
     return (
         <div>
             <Navbar />
@@ -18,8 +24,10 @@ export default function Home() {
                 </p>
             </div>
             <UploadBox />
+            <DemoButton onDemo={loadDemo} />
             <ResultViewer />
             <BeforeAfter />
+            <MetricsPanel />
         </div>
     );
 }
