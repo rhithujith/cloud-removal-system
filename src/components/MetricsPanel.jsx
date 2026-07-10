@@ -1,91 +1,184 @@
 import {
+    ResponsiveContainer,
     BarChart,
     Bar,
     XAxis,
     YAxis,
     Tooltip,
-    ResponsiveContainer
 } from "recharts";
+
+import {
+    Satellite,
+    TrendingUp,
+    Cloud,
+    Zap,
+    ChartColumn,
+} from "lucide-react";
 
 const data = [
     {
         name: "SSIM",
-        value: 0.91,
+        value: 91,
     },
     {
         name: "PSNR",
-        value: 34.8,
+        value: 85,
     },
     {
-        name: "Cloud %",
+        name: "Cloud",
         value: 18,
+    },
+    {
+        name: "AI",
+        value: 96,
     },
 ];
 
 export default function MetricsPanel() {
+
     return (
-        <div className="mt-20">
 
-            <h2 className="text-3xl font-bold text-center mb-8">
-                Image Quality Metrics
-            </h2>
+        <section className="max-w-7xl mx-auto py-16 px-6">
 
-            <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-10">
+            {/* Heading */}
 
-                <div className="bg-slate-900 rounded-xl p-8">
+            <div className="text-center mb-14">
 
-                    <h3 className="text-2xl font-semibold mb-6">
-                        Statistics
-                    </h3>
+                <span className="inline-flex items-center gap-2 bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 px-5 py-2 rounded-full text-sm">
 
-                    <div className="space-y-5 text-xl">
+                    <ChartColumn className="w-4 h-4"/>
 
-                        <p>
-                            SSIM :
-                            <span className="text-cyan-400">
-                                {" "}0.91
-                            </span>
-                        </p>
+                    Performance Analytics
 
-                        <p>
-                            PSNR :
-                            <span className="text-cyan-400">
-                                {" "}34.8 dB
-                            </span>
-                        </p>
+                </span>
 
-                        <p>
-                            Cloud Coverage :
-                            <span className="text-cyan-400">
-                                {" "}18%
-                            </span>
-                        </p>
+                <h2 className="text-5xl font-bold mt-6">
 
-                        <p>
-                            Processing Time :
-                            <span className="text-cyan-400">
-                                {" "}4.2 sec
-                            </span>
-                        </p>
+                    Image Quality Dashboard
 
-                    </div>
+                </h2>
+
+                <p className="text-gray-400 mt-4 text-lg">
+
+                    Performance analysis of the AI-generated cloud-free satellite image.
+
+                </p>
+
+            </div>
+
+            {/* Metric Cards */}
+
+            <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-6 mb-10">
+
+                <div className="rounded-3xl bg-white/5 backdrop-blur-xl border border-cyan-500/20 p-6 hover:border-cyan-400 hover:-translate-y-2 transition-all duration-300">
+
+                    <Satellite className="w-10 h-10 text-cyan-400"/>
+
+                    <p className="text-gray-400 mt-6">
+
+                        SSIM
+
+                    </p>
+
+                    <h2 className="text-4xl font-bold mt-2 text-cyan-400">
+
+                        0.91
+
+                    </h2>
 
                 </div>
 
-                <div className="bg-slate-900 rounded-xl p-5 h-96">
+                <div className="rounded-3xl bg-white/5 backdrop-blur-xl border border-cyan-500/20 p-6 hover:border-cyan-400 hover:-translate-y-2 transition-all duration-300">
+
+                    <TrendingUp className="w-10 h-10 text-cyan-400"/>
+
+                    <p className="text-gray-400 mt-6">
+
+                        PSNR
+
+                    </p>
+
+                    <h2 className="text-4xl font-bold mt-2 text-cyan-400">
+
+                        34.8 dB
+
+                    </h2>
+
+                </div>
+
+                <div className="rounded-3xl bg-white/5 backdrop-blur-xl border border-cyan-500/20 p-6 hover:border-cyan-400 hover:-translate-y-2 transition-all duration-300">
+
+                    <Cloud className="w-10 h-10 text-cyan-400"/>
+
+                    <p className="text-gray-400 mt-6">
+
+                        Cloud Cover
+
+                    </p>
+
+                    <h2 className="text-4xl font-bold mt-2 text-cyan-400">
+
+                        18%
+
+                    </h2>
+
+                </div>
+
+                <div className="rounded-3xl bg-white/5 backdrop-blur-xl border border-cyan-500/20 p-6 hover:border-cyan-400 hover:-translate-y-2 transition-all duration-300">
+
+                    <Zap className="w-10 h-10 text-cyan-400"/>
+
+                    <p className="text-gray-400 mt-6">
+
+                        Processing
+
+                    </p>
+
+                    <h2 className="text-4xl font-bold mt-2 text-cyan-400">
+
+                        4.2 s
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+            {/* Chart */}
+
+            <div className="rounded-3xl bg-white/5 backdrop-blur-xl border border-cyan-500/20 p-8 hover:border-cyan-400 transition-all duration-300">
+
+                <h3 className="text-2xl font-semibold mb-8">
+
+                    Performance Comparison
+
+                </h3>
+
+                <div className="h-[420px]">
 
                     <ResponsiveContainer width="100%" height="100%">
 
                         <BarChart data={data}>
 
-                            <XAxis dataKey="name" />
+                            <XAxis
+                                dataKey="name"
+                                stroke="#94A3B8"
+                            />
 
-                            <YAxis />
+                            <YAxis
+                                stroke="#94A3B8"
+                            />
 
-                            <Tooltip />
+                            <Tooltip
+                                cursor={{
+                                    fill: "rgba(34,211,238,0.1)",
+                                }}
+                            />
 
                             <Bar
                                 dataKey="value"
+                                fill="#22D3EE"
+                                radius={[10,10,0,0]}
                             />
 
                         </BarChart>
@@ -96,6 +189,8 @@ export default function MetricsPanel() {
 
             </div>
 
-        </div>
+        </section>
+
     );
+
 }
