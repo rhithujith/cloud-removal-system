@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+env/
+
+# Environments
+.env
+.env.local
+
+# App specific
+app/uploads/*
+!app/uploads/.gitkeep
+app/outputs/*
+!app/outputs/.gitkeep
+app/weights/*
+!app/weights/.gitkeep
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+node_modules
